@@ -1,0 +1,28 @@
+{
+  "name": "Puddlez",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Pdlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "PUDDLEZ",
+  "knobs": [
+    { "parameter": 3, "label": "Depth" },
+    { "parameter": 1, "label": "Rate" },
+    { "parameter": 5, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 2, "label": "Damp" },
+    { "parameter": 4, "label": "LPG" },
+    { "parameter": 7, "label": "Delay" }
+  ],
+  "file32": "VST/puddlez-arm32.so",
+  "file64": "VST/puddlez-arm64.so",
+  "description": "A random-modulation vibrato / chorus with a low-pass gate, in the style of the Shallow Water k-field modulator: a short delay line whose time is pushed around by random, non-periodic voltages (RATE, DAMP, DEPTH), a recovery filter that follows your playing (LPG), MIX and VOLUME, plus MPC tempo sync, input jumpers, stereo width and a BENT page of circuit bends.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
