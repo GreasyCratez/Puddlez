@@ -4,7 +4,7 @@
   "kind": "effect",
   "style": "modulation",
   "family": "Mod",
-  "tags": ["vibrato", "chorus", "random-modulation", "low-pass-gate", "lo-fi", "circuit-bent", "pedal-style"],
+  "tags": ["vibrato", "chorus", "random", "low-pass-gate", "lo-fi", "circuit-bent", "pedal-style"],
   "clap": ["audio-effect", "chorus", "filter", "stereo"],
   "vst3": "Fx|Modulation"
 }
