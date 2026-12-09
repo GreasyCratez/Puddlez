@@ -6,6 +6,8 @@ like an LFO), followed by a recovery filter that opens with your playing. Modell
 Fairfield Circuitry (a GreasyCratez recreation: our own code, no brand, logo or text of the original anywhere in the
 plugin). It adds MPC tempo sync, stereo width, a base-delay knob, input jumpers and a BENT page of circuit bends.
 
+![Puddlez, PEDAL page and options](docs/screenshots/puddlez.png)
+
 - uid `Pdlz`, version 0.1.1, effect (stereo in / stereo out), BENT rev GC-41 (duck-egg board, a rubber boot in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
 
