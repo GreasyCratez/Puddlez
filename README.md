@@ -8,7 +8,7 @@ plugin). It adds MPC tempo sync, stereo width, a base-delay knob, input jumpers 
 
 ![Puddlez, PEDAL page and options](docs/screenshots/puddlez.png)
 
-- uid `Pdlz`, version 0.1.1, effect (stereo in / stereo out), BENT rev GC-41 (duck-egg board, a rubber boot in the copper).
+- uid `Pdlz`, version 0.1.2, effect (stereo in / stereo out), BENT rev GC-41 (duck-egg board, a rubber boot in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
 
 ## Controls
@@ -114,12 +114,16 @@ as ours. No maker logo or name anywhere.
 
 ## Status
 
+0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+
 0.1.1 released 2026-12-08, tested on the MPC Key 61 (MPC OS 3.10.1.12). Built and tested offline the same day
 (python tools/build_all.py: DSP tests, validator 0 errors / 0 warnings, native + arm32 + arm64, host_sim PASS); the
 released zips carry the same bytes as the copy on the Key 61. Not tried on an MPC Sample or a 32-bit MPC yet.
 
 ## Changes
 
+- 0.1.2 (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the footswitch's
+  state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 - 0.1.1 (2026-12-08): first release. BBD noise floor above LPG noon (from the maker's FAQ), an anti-aliasing filter
   that follows the modulated delay, and a face drawn from the real pedal's photo.
 
