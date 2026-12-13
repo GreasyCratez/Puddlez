@@ -15,6 +15,7 @@
 // MIDI: the MPC gives effects no MIDI and the real pedal has none, so there is no MIDI code.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "puddle_engine.h"
 #include "puddle_map.h"
 #include "puddle_params.h"
@@ -152,7 +153,7 @@ private:
         i.name = "Puddlez";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('P', 'd', 'l', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1030;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -180,4 +181,4 @@ private:
     std::atomic<bool> resetPending_{ true };
 };
 
-MPC_PLUGIN_ENTRY(Puddlez)
+GC_PLUGIN_ENTRY(Puddlez)

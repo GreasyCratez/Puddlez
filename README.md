@@ -8,7 +8,7 @@ plugin). It adds MPC tempo sync, stereo width, a base-delay knob, input jumpers 
 
 ![Puddlez, PEDAL page and options](docs/screenshots/puddlez.png)
 
-- uid `Pdlz`, version 0.1.2, effect (stereo in / stereo out), BENT rev GC-41 (duck-egg board, a rubber boot in the copper).
+- uid `Pdlz`, version 0.1.3, effect (stereo in / stereo out), BENT rev GC-41 (duck-egg board, a rubber boot in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
 
 ## Controls
@@ -122,6 +122,7 @@ released zips carry the same bytes as the copy on the Key 61. Not tried on an MP
 
 ## Changes
 
+- 0.1.3 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - 0.1.2 (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the footswitch's
   state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 - 0.1.1 (2026-12-08): first release. BBD noise floor above LPG noon (from the maker's FAQ), an anti-aliasing filter
