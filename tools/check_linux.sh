@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Puddlez: the extra checks that need Linux (or WSL), on top of python tools/build_all.py.
 #
-#   tools/check_linux.sh        DSP tests under ASan/UBSan, native .so, arm32 libc-import check, end-to-end test
+#   tools/check_linux.sh        DSP tests under ASan/UBSan, arm32 libc-import check, native .so
+#                               (and the end-to-end test of the real library, when tests/plugin_e2e.cpp exists)
 #
 # Run tools/build_all.py first (it makes the arm32 build this inspects). Needs g++, readelf and python3; zig from the
 # SDK, from $ZIG, or ~/mftools/zigpkg/ziglang/zig. The SDK is two folders up (<sdk>/plugins/Puddlez) or $MPC_SDK.
@@ -32,7 +33,11 @@ if readelf --dyn-syms "$ARM32" | grep -E ' (fstat|stat|lstat|__fxstat|__xstat)' 
 echo "== native Linux .so"
 (cd "$SDK" && python3 tools/build.py "$PROJ" --target native "${ZIGARG[@]}" >/dev/null)
 
-echo "== end-to-end: the real plugin library (no host calls or threads, preset hold, UI-vs-audio stress)"
-g++ -std=c++17 -O2 -Wall -I"$SDK/framework" -Isrc tests/plugin_e2e.cpp -ldl -lpthread -o build/linux/plugin_e2e
-./build/linux/plugin_e2e "$PROJ/build/native/$SLUG.so"
+if [ -f tests/plugin_e2e.cpp ]; then
+  echo "== end-to-end: the real plugin library (no host calls or threads, preset hold, UI-vs-audio stress)"
+  g++ -std=c++17 -O2 -Wall -I"$SDK/framework" -Isrc tests/plugin_e2e.cpp -ldl -lpthread -o build/linux/plugin_e2e
+  ./build/linux/plugin_e2e "$PROJ/build/native/$SLUG.so"
+else
+  echo "== end-to-end: skipped (this plugin has no tests/plugin_e2e.cpp; host_sim in build_all.py covers the library)"
+fi
 echo "== all Linux checks passed"

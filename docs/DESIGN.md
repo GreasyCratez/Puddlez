@@ -117,3 +117,12 @@ Redone to match: all of the above. Ours in the real spots: "GREASYCRATEZ" where 
 name anywhere). Font: Barlow Semi Condensed SemiBold with per-letter jitter (the brief suggested Courier Prime Bold, which
 is not on this machine and was not downloaded). Q-Links: column A and B follow the two knob columns; column C is the
 footswitch alone (the LED is not a control); column D is the outboard strip.
+
+
+## Pass 0.2.0 (2026-12-14): the 3D face
+
+Skin only. Route of Junkz / Howlz 0.2.0 (handbook references/pedal-3d-process.md): `tools/face_geom.py` (positions, measured
+from the reference photo), `tools/face_paint.py` (the flat print: stone-washed aluminium, stamped capitals, the Greasy.wtf mark,
+ripples round the LED), `tools/render_pedal.py` (Blender 5.1, writes `tools/chassis/pedal.png` + `anchors.json`), `tools/make_skin.py`
+(live pointers from the anchors, LED, footswitch, the control deck). Camera 17 degrees from straight down, 21.5 in, 70 mm lens,
+shift_x 0.29. Q-Links.json is byte-identical to 0.1.3.
